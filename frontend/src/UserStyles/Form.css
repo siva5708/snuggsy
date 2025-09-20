@@ -1,0 +1,171 @@
+/* Layout container */
+.form-container {
+  display: flex;
+  flex-direction: row;
+  min-height: 100vh;
+  background-color: white;
+  color: black;
+}
+
+/* Left panel: Snuggsy Info */
+.left-panel {
+  flex: 1;
+  background-color: white;
+  color: black;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px;
+}
+
+.left-panel h1 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.left-panel p {
+  font-size: 16px;
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.features {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.feature {
+  background-color: #f4f4f4;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.feature h3 {
+  margin-bottom: 10px;
+  font-size: 18px;
+  color: #222;
+}
+
+.feature p {
+  font-size: 14px;
+  color: #555;
+}
+
+/* Right panel: Form */
+.right-panel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background-color: #ffffff;
+}
+
+.form-content {
+  background-color: #f9f9f9;
+  padding: 30px;
+  width: 100%;
+  max-width: 400px;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.form-content h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: black;
+}
+
+/* Avatar upload */
+.avatar-group {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.avatar-group img.avatar {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #ccc;
+}
+
+/* Input Fields */
+.input-group input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+/* Submit Button */
+.authBtn {
+  width: 100%;
+  padding: 12px;
+  background-color: black;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.2s;
+}
+
+.authBtn:hover {
+  background-color: #333;
+}
+
+/* Login link */
+.form-links {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.form-links a {
+  color: black;
+  text-decoration: underline;
+  transition: color 0.2s;
+}
+
+.form-links a:hover {
+  color: #555;
+}
+
+/* Responsive for small screens */
+@media (max-width: 768px) {
+  .form-container {
+    flex-direction: column;
+  }
+
+  .left-panel,
+  .right-panel {
+    padding: 30px 20px;
+  }
+
+  .left-panel {
+    order: 2;
+    text-align: center;
+  }
+
+  .features {
+    align-items: center;
+  }
+
+  .feature {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .form-content {
+    max-width: 100%;
+  }
+}

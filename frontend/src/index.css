@@ -1,0 +1,50 @@
+:root { 
+    
+    --primary-main: hsl(0, 19%, 54%); 
+    --primary-dark: #4E4A59; 
+    --primary-light: #F8B5B1; 
+    
+    --bg-primary: #2E2E3C; 
+    --bg-secondary: #3B3B4F; 
+    
+    --text-primary: #EAE7E0; 
+    --text-secondary: #B9A7A0; 
+    --text-light: #FFFFFF; 
+    
+    --border-color: #5C4A6F; 
+    
+
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2); 
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.15); 
+}
+*{
+    margin:0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/* Force Toastify above everything */
+.Toastify__toast-container {
+  z-index: 99999 !important;
+  position: fixed !important;
+  pointer-events: all !important;
+}
+
+.Toastify__toast {
+  font-size: 1rem;
+  color: white;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+.Toastify__toast--error {
+  background-color: #e74c3c;
+}
+
+.Toastify__toast--success {
+  background-color: #27ae60;
+}
+
+.Toastify__toast {
+  font-family: 'Poppins', sans-serif;
+  border-radius: 8px;
+}
+

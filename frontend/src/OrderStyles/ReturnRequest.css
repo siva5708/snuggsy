@@ -1,0 +1,49 @@
+.return-box {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fafafa;
+  max-width: 500px;
+}
+
+.return-box h4 {
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
+  color: #333;
+}
+
+.return-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.return-controls select,
+.return-controls textarea {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  resize: vertical;
+}
+
+.return-controls textarea {
+  min-height: 80px;
+}
+
+.return-controls button {
+  align-self: flex-start;
+  padding: 8px 16px;
+  background-color: #000;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.return-controls button:hover {
+  background-color: #333;
+}
