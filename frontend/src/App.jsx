@@ -42,53 +42,15 @@ import Navbar from './components/Navbar';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
-
-console.log({
-  Home,
-  ProductDetails,
-  Products,
-  About,
-  Contact,
-  TrackOrder,
-  Wishlist,
-  Register,
-  Login,
-  UserDashboard,
-  Profile,
-  UpdateProfile,
-  UpdatePassword,
-  ForgotPassword,
-  ResetPassword,
-  Cart,
-  Shipping,
-  OrderConfirm,
-  Payment,
-  PaymentSuccess,
-  MyOrders,
-  ReturnRequest,
-  OrderDetails,
-  Dashboard,
-  ProductsList,
-  CreateProduct,
-  UpdateProduct,
-  UsersList,
-  UpdateRole,
-  OrdersList,
-  UpdateOrder,
-  ReviewsList,
-  ReturnRequests,
-});
-
 const App = () => {
   const dispatch = useDispatch();
   const { isAuthenticated, user } = useSelector((state) => state.user);
 
+  // Always attempt to load the user on app mount.
+  // Using cookies for session (httpOnly) means we can't check a token in localStorage reliably.
   useEffect(() => {
-    const token = localStorage.getItem('token');
-    if (token && !isAuthenticated) {
-      dispatch(loadUser());
-    }
-  }, [dispatch, isAuthenticated]);
+    dispatch(loadUser());
+  }, [dispatch]);
 
   return (
     <Router>

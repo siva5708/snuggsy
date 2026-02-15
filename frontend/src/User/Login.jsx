@@ -1,3 +1,4 @@
+// src/User/Login.jsx
 import { useEffect, useState } from 'react';
 import '../UserStyles/Form.css';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -14,9 +15,16 @@ function Login() {
 
   const { error, loading, isAuthenticated } = useSelector((state) => state.user);
 
+  // Get redirect param from query string
   const redirectParam = new URLSearchParams(location.search).get('redirect');
-  const allowedRedirects = ['/profile', '/dashboard', '/orders'];
-  const redirect = allowedRedirects.includes(redirectParam) ? redirectParam : '/profile';
+
+  // Safe redirect validation:
+  // - allow internal routes starting with a single slash ("/foo" or "/foo/bar")
+  // - disallow protocol-relative (//evil), absolute URLs (http://... / https://...), or anything not starting with "/"
+  const isSafeRedirect = (p) =>
+    typeof p === 'string' && p.startsWith('/') && !p.startsWith('//') && !p.includes('://');
+
+  const redirect = isSafeRedirect(redirectParam) ? redirectParam : '/profile';
 
   const isEmailValid = /\S+@\S+\.\S+/.test(loginEmail);
   const isPasswordValid = loginPassword.length >= 6;
@@ -42,8 +50,10 @@ function Login() {
   }, [error, dispatch]);
 
   useEffect(() => {
+    // When login succeeds, load fresh user data (if necessary) and navigate to the safe redirect.
     if (isAuthenticated) {
       toast.success('Login successful');
+      // loadUser is optional if your login thunk already returns user; safe to call to refresh store
       dispatch(loadUser());
       navigate(redirect);
     }

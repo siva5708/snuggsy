@@ -11,30 +11,29 @@ import {
   getUsersList,
   getSingleUser,
   updateUserRole,
-  deleteUser,
+  deleteUser
 } from '../controllers/userController.js';
 
 import { isAuthenticated, roleBasedAccess } from '../middleware/userAuth.js';
 
 const router = express.Router();
 
-// 🔓 Public Routes
+// Public Routes
 router.post('/register', registerUser);
 router.post('/login', loginUser);
 router.post('/logout', logout);
 router.post('/password/forgot', requestPasswordReset);
 router.put('/password/reset/:token', resetPassword);
 
-// 🔐 Authenticated User Routes
+// Authenticated User Routes
 router.route('/profile').get(isAuthenticated, getUserDetails);
 router.put('/profile/update', isAuthenticated, updateProfile);
 router.put('/password/update', isAuthenticated, updatePassword);
 
-// 🔒 Admin Routes
+// Admin Routes
 router.get('/admin/users', isAuthenticated, roleBasedAccess('admin'), getUsersList);
 
-router
-  .route('/admin/user/:id')
+router.route('/admin/user/:id')
   .get(isAuthenticated, roleBasedAccess('admin'), getSingleUser)
   .put(isAuthenticated, roleBasedAccess('admin'), updateUserRole)
   .delete(isAuthenticated, roleBasedAccess('admin'), deleteUser);

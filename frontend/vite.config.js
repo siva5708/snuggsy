@@ -20,9 +20,9 @@ export default defineConfig({
         },
       },
     },
-    // 👇 Add this so Vite always serves index.html on reload
-    fs: {
-      allow: ['.'],
+  
+    server: {
+  fs: { allow: ['.'] },
     },
     historyApiFallback: true,
   },
